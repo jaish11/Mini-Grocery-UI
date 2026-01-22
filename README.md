@@ -1,5 +1,86 @@
 # MiniGroceryUi
 
+```md
+# Mini Grocery Order System – Frontend
+
+## 📌 Overview
+This repository contains the frontend implementation of the Mini Grocery Order System.
+The frontend is built using **Angular 18 (Standalone Components)** and communicates with the backend via REST APIs.
+
+The focus of the frontend is simplicity and correct API usage, not UI design.
+
+---
+
+## 🛠️ Tech Stack
+- Angular 18 (Standalone Architecture)
+- TypeScript
+- Bootstrap (Basic Styling)
+- HttpClient for API calls
+
+---
+
+## 📂 Project Structure
+
+src/app  
+├── pages  
+│   └── products  
+├── services  
+│   ├── product.service.ts  
+│   └── order.service.ts  
+├── app.routes.ts  
+├── app.config.ts  
+└── app.component.ts  
+
+---
+
+## 🧩 Architecture Explanation
+- **Components** handle UI rendering and user interaction
+- **Services** handle API communication
+- No business logic is implemented in the frontend
+- Backend decides order success or failure
+
+Angular standalone components are used, so there is no `AppModule`.
+
+---
+
+## 🔗 API Integration
+
+### GET /api/Products
+- Fetches product list
+- Displays product name, price, and stock
+
+### POST /api/Orders
+- Triggered when user clicks "Place Order"
+- Sends productId and quantity
+- Displays success or failure message returned from backend
+
+The POST API is verified using browser Network tab or Swagger, not a separate UI page.
+
+---
+
+## 🧠 State Handling
+Each product maintains its own quantity state.
+This prevents shared state issues when multiple products are displayed in a loop.
+
+---
+
+## 🎨 Styling
+- Bootstrap is used for basic and clean UI
+- No custom or advanced UI logic
+- Focus is on functionality and clarity
+
+---
+
+## 🌐 CORS
+The backend enables CORS to allow requests from `http://localhost:4200`.
+
+---
+
+## ▶️ How to Run
+1. Install dependencies:
+```bash
+npm install
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.15.
 
 ## Development server
