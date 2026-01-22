@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <h3 class="text-center mb-4">🛒 Mini Grocery Store</h3>
+
+  <!-- Message -->
+  <div
+    *ngIf="message"
+    class="alert"
+    [ngClass]="success ? 'alert-success' : 'alert-danger'"
+  >
+    {{ message }}
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let p of products">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ p.name }}</h5>
+
+          <p class="card-text">
+            <strong>Price:</strong> ₹{{ p.price }} <br />
+            <strong>Stock:</strong> {{ p.stock }}
+          </p>
+          <input
+            type="number"
+            class="form-control mb-2"
+            [(ngModel)]="p.quantity"
+            min="1"
+          />
+
+          <button class="btn btn-primary w-100" (click)="placeOrder(p)">
+            Place Order
+          </button>
+
+          <!-- <input
+            type="number"
+            class="form-control mb-2"
+            [(ngModel)]="quantity"
+            min="1"
+          />
+
+          <button class="btn btn-primary w-100" (click)="placeOrder(p.id)">
+            Place Order
+          </button> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
